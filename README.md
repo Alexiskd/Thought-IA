@@ -7,8 +7,9 @@ Application web de génération **en direct** :
 - **Mode Vidéo** — chaque phrase terminée devient un plan vidéo ; les plans
   s'enchaînent pour former l'histoire.
 
-Fonctionne **sans clé** en mode démo (scènes illustrées générées localement),
-et avec [fal.ai](https://fal.ai) dès qu'une clé `FAL_KEY` est fournie.
+Par défaut, **100 % gratuit et sans clé** : chaque nom tapé ajoute un **calque**
+(vraie image IA générée via Pollinations.ai, détourée et composée dans le navigateur).
+Un moteur « serveur » reste disponible (démo, ou [fal.ai](https://fal.ai) avec `FAL_KEY`).
 
 - **backend/** : API Django (Django REST Framework)
 - **frontend/** : application React (Vite + TypeScript)

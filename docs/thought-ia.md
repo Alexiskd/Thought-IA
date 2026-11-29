@@ -1,5 +1,31 @@
 # Thought IA — fonctionnement
 
+## Moteur « calques gratuits » (par défaut)
+
+100 % gratuit, sans clé API ni inscription : tout se passe dans le navigateur.
+
+1. **Analyse locale** (`src/lib/scene.ts`) : chaque mot terminé met à jour une scène
+   - un **décor** (forêt, lac, ville, plage…) + une **ambiance** (coucher de soleil, nuit, pluie, neige…) ;
+   - un **calque par objet** nommé après un déterminant (« un loup qui hurle », « deux oiseaux »,
+     « une Ferrari rouge »). Les mots inconnus deviennent aussi des calques : rien n'est limité au lexique.
+   - placement : « à gauche / à droite », « au loin », « devant », « dans le ciel ».
+2. **Génération** (`src/lib/pollinations.ts`) : chaque calque est une vraie image FLUX générée par
+   Pollinations.ai (gratuit, sans clé). Les objets sont demandés sur fond blanc puis **détourés** localement.
+3. **File** (`src/lib/layerQueue.ts`) : un appel à la fois, décor en priorité, cache permanent
+   (un calque déjà généré n'est jamais redemandé), intervalle adaptatif face à la limite de débit
+   (le niveau anonyme est limité, environ une image toutes les 15 s par visiteur).
+4. **Composition** (`src/lib/render.ts`) : décor + objets par profondeur, ombres au sol,
+   étalonnage selon l'ambiance, pluie / neige animées. Les objets se déplacent à la souris
+   (molette = taille) ; chaque calque peut être masqué ou régénéré (↻).
+5. **Vidéo** : un plan par phrase (décor, ambiance et sujets hérités de la phrase précédente si absents),
+   lecture avec parallaxe et fondus, **export WebM** directement depuis le navigateur.
+
+Styles disponibles : Photo, Cinéma, Anime, Aquarelle, 3D, Pixel art.
+
+## Moteur « serveur »
+
+Choisir « Moteur : serveur » pour utiliser l'API Django (mode démo SVG, ou fal.ai avec `FAL_KEY`).
+
 ## Mode Image : un mot = une image
 
 1. Le frontend observe la barre de saisie. Un rendu part quand un mot est

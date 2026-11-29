@@ -29,6 +29,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .spacer { flex: 1; }
 
 .primary, .ghost {
+  white-space: nowrap;
   border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.9rem; font-weight: 600;
   border: 1px solid var(--line); color: var(--text);
 }
@@ -173,4 +174,63 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .meta { flex-basis: 100%; justify-content: flex-start; }
   .prompt-foot { flex-direction: column; align-items: flex-start; }
   .hint { white-space: normal; }
+}
+
+/* --- moteur gratuit : calques ------------------------------------------- */
+.select {
+  font: inherit; font-size: 0.85rem; color: var(--text); background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.7rem;
+}
+.select option { background: #111; }
+.styles { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.styles button {
+  font-size: 0.82rem; padding: 0.3rem 0.8rem; border-radius: 999px; color: var(--muted);
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
+}
+.styles button.is-on { color: #fff; border-color: transparent; background: var(--grad); }
+
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 1rem; align-items: start; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage .stage-empty { pointer-events: none; }
+
+.layers {
+  border-radius: 16px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
+  padding: 0.8rem; max-height: 62vh; overflow-y: auto;
+}
+.layers header { display: flex; align-items: center; gap: 0.5rem; }
+.layers ol { list-style: none; margin: 0.5rem 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.queue-info { margin: 0.4rem 0 0; font-size: 0.78rem; color: #c4b5fd; }
+.tip { font-size: 0.72rem; margin: 0.4rem 0 0; }
+.small { padding: 0.2rem 0.6rem; font-size: 0.75rem; }
+.layer-row {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem; border-radius: 10px; cursor: pointer;
+  border: 1px solid transparent; background: rgba(255, 255, 255, 0.03);
+}
+.layer-row:hover { border-color: var(--line); }
+.layer-row.is-selected { border-color: rgba(167, 139, 250, 0.8); background: rgba(139, 92, 246, 0.12); }
+.layer-row.is-hidden { opacity: 0.5; }
+.layer-thumb {
+  width: 48px; height: 48px; border-radius: 8px; flex: none;
+  background: repeating-conic-gradient(#1f1f2e 0% 25%, #15151f 0% 50%) 50% / 12px 12px;
+}
+.layer-info { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; flex: 1; font-size: 0.82rem; }
+.layer-info b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.layer-info .chip { align-self: flex-start; font-size: 0.68rem; }
+.chip-ready { color: #67e8f9; }
+.chip-loading, .chip-queued { color: #c4b5fd; }
+.chip-error { color: #fca5a5; }
+.chip-hidden { color: var(--muted); }
+.layer-actions { display: flex; gap: 0.25rem; }
+.layer-actions button {
+  width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05); color: var(--text); font-size: 0.8rem; padding: 0;
+}
+.thumb canvas { width: 100%; height: 100%; display: block; }
+.player canvas { width: 100%; height: 100%; object-fit: cover; }
+.player-bar { position: absolute; bottom: 74px; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; align-items: center; }
+.link { text-decoration: none; display: inline-block; }
+
+@media (max-width: 960px) {
+  .studio { grid-template-columns: 1fr; }
+  .layers { max-height: none; }
 }

@@ -14,7 +14,7 @@ interface LiveState {
 }
 
 /** Vrai quand `value` n'a pas changé depuis `ms` millisecondes. */
-function useIsIdle(value: string, ms: number) {
+export function useIsIdle(value: string, ms: number) {
   const [settled, setSettled] = useState(value);
   useEffect(() => {
     const id = window.setTimeout(() => setSettled(value), ms);

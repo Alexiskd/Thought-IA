@@ -6,6 +6,8 @@ Application web de génération **en direct** :
 - **Mode Image** — chaque mot tapé relance la génération d'une image.
 - **Mode Vidéo** — chaque phrase terminée devient un plan vidéo ; les plans
   s'enchaînent pour former l'histoire.
+- **Mode 3D** — modélisation façon Blender pilotée par le texte, rafraîchie à chaque mot,
+  avec export d'un script Blender (.py) et d'un .obj.
 
 Par défaut, **100 % gratuit et sans clé** : chaque nom tapé ajoute un **calque**
 (vraie image IA générée via Pollinations.ai, détourée et composée dans le navigateur).

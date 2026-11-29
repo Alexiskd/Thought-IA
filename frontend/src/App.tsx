@@ -8,6 +8,8 @@ import { SceneCanvas } from './components/SceneCanvas';
 import { StoryPlayer } from './components/StoryPlayer';
 import { Timeline } from './components/Timeline';
 import { useFreeStory, useLayeredScene } from './hooks/useLayeredScene';
+import { useScene3D } from './hooks/useScene3D';
+import { Studio3D } from './components/Studio3D';
 import { useLiveImage } from './hooks/useLiveImage';
 import { useStory } from './hooks/useStory';
 import { api, type Provider } from './lib/api';
@@ -15,7 +17,7 @@ import { layerQueue } from './lib/layerQueue';
 import { STYLES, type StyleId } from './lib/scene';
 import { countWords, splitSentences } from './lib/text';
 
-type Mode = 'image' | 'video';
+type Mode = 'image' | 'video' | '3d';
 /** free = calques générés gratuitement dans le navigateur ; server = API Django (démo ou fal.ai). */
 type Engine = 'free' | 'server';
 
@@ -28,6 +30,12 @@ const EXAMPLES: Record<Mode, string[]> = {
   video: [
     "Le soleil se lève sur la mer. Un voilier traverse l'horizon. La nuit tombe, les étoiles s'allument.",
     'Une forêt sous la pluie. Un renard marche près du lac. Le soleil revient sur les montagnes.',
+  ],
+  '3d': [
+    "Une maison dans la forêt au coucher du soleil, un loup gris devant et un sapin à gauche",
+    'Un château dans les montagnes enneigées avec un dragon rouge dans le ciel',
+    'Un cube rouge, une sphère dorée et un cylindre bleu',
+    'Une ville la nuit sous la pluie avec une voiture jaune et un robot',
   ],
 };
 
@@ -55,11 +63,12 @@ export default function App() {
 
   // Moteur gratuit (calques)
   const layered = useLayeredScene(text, free && mode === 'image', seed, style);
+  const studio = useScene3D(mode === '3d' ? text : '', seed);
   const freeStory = useFreeStory(text, free && mode === 'video', seed, style);
 
   // Moteur serveur (API Django)
   const liveText = mode === 'image' ? text : sentences.current || sentences.done[sentences.done.length - 1] || '';
-  const live = useLiveImage(free ? '' : liveText, seed);
+  const live = useLiveImage(free || mode === '3d' ? '' : liveText, seed);
   const story = useStory(free ? '' : text, !free && mode === 'video', seed, live.ensure);
 
   const stopTyping = () => {
@@ -75,6 +84,7 @@ export default function App() {
     setText('');
     story.reset();
     layered.reset();
+    studio.reset();
   };
 
   // Démo : « tape » un exemple caractère par caractère.
@@ -115,32 +125,37 @@ export default function App() {
           <span>Thought <b>IA</b></span>
         </div>
         <div className="toggle" role="tablist">
-          <span className="toggle-pill" style={{ transform: mode === 'video' ? 'translateX(100%)' : 'none' }} />
+          <span className="toggle-pill" style={{ transform: `translateX(${mode === 'image' ? 0 : mode === 'video' ? 100 : 200}%)` }} />
           <button role="tab" aria-selected={mode === 'image'} onClick={() => switchMode('image')}>Image</button>
           <button role="tab" aria-selected={mode === 'video'} onClick={() => switchMode('video')}>Vidéo</button>
+          <button role="tab" aria-selected={mode === '3d'} onClick={() => switchMode('3d')}>3D</button>
         </div>
         <div className="meta">
-          <select value={engine} onChange={(e) => switchEngine(e.target.value as Engine)} className="select" title="Moteur">
+          {mode !== '3d' && <select value={engine} onChange={(e) => switchEngine(e.target.value as Engine)} className="select" title="Moteur">
             <option value="free">Moteur : calques gratuits</option>
             <option value="server">Moteur : serveur</option>
-          </select>
-          <span className={`provider provider-${free ? 'fal' : provider ?? 'off'}`}>{providerLabel}</span>
+          </select>}
+          <span className={`provider provider-${free || mode === '3d' ? 'fal' : provider ?? 'off'}`}>{mode === '3d' ? 'Moteur 3D local · gratuit' : providerLabel}</span>
           <button className="ghost" type="button" onClick={() => setSeed(newSeed())}>Nouvelle variation</button>
         </div>
       </header>
 
       <main className="main">
         <div className="caption">
-          <b>{mode === 'image' ? '01' : '02'}</b>
-          {mode === 'image' ? (free ? 'Un mot = un calque' : 'Un mot = une image') : 'Une phrase = un plan vidéo'}
+          <b>{mode === 'image' ? '01' : mode === 'video' ? '02' : '03'}</b>
+          {mode === '3d' ? 'Un mot = un objet 3D' : mode === 'image' ? (free ? 'Un mot = un calque' : 'Un mot = une image') : 'Une phrase = un plan vidéo'}
           <span className="muted">
-            {mode === 'image'
+            {mode === '3d'
+              ? `${countWords(text)} mots · ${studio.scene.objects.filter((o) => o.kind === 'object').length} objets`
+              : mode === 'image'
               ? free ? `${countWords(text)} mots · ${layerCount} calques` : `${countWords(text)} mots · ${live.renders} rendus`
               : `${sentences.done.length} phrases`}
           </span>
         </div>
 
-        {free && (
+        {mode === '3d' && <Studio3D studio={studio} text={studio.target} />}
+
+        {free && mode !== '3d' && (
           <div className="styles">
             {(Object.keys(STYLES) as StyleId[]).map((id) => (
               <button key={id} type="button" className={style === id ? 'is-on' : ''} onClick={() => setStyle(id)}>
@@ -193,7 +208,7 @@ export default function App() {
           </>
         )}
 
-        {!free && (
+        {!free && mode !== '3d' && (
           <LiveStage
             image={live.image}
             pending={live.pending}
@@ -216,8 +231,8 @@ export default function App() {
             stopTyping();
             setText(v);
           }}
-          rows={mode === 'image' ? 2 : 3}
-          placeholder={mode === 'image' ? 'Décrivez votre idée…' : 'Le soleil se lève sur la mer. Un voilier…'}
+          rows={mode === 'video' ? 3 : 2}
+          placeholder={mode === '3d' ? 'Une maison dans la forêt, un loup devant…' : mode === 'image' ? 'Décrivez votre idée…' : 'Le soleil se lève sur la mer. Un voilier…'}
           examples={EXAMPLES[mode]}
           onExample={typeOut}
           typing={typing}

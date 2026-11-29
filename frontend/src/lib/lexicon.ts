@@ -97,6 +97,9 @@ export const OBJECTS: Record<string, ObjectEntry> = {
   livre: o('book', 'XS'), epee: o('sword', 'S'), tresor: o('treasure chest', 'S'), coffre: o('chest', 'S'),
   ballon: o('balloon', 'S', true), montgolfiere: o('hot air balloon', 'L', true), nuage: o('cloud', 'L', true),
   planete: o('planet', 'L', true), statue: o('statue', 'L'), fontaine: o('fountain', 'L'), pyramide: o('pyramid', 'XL'),
+  cube: o('cube', 'S'), sphere: o('sphere', 'S'), boule: o('sphere', 'S'), cylindre: o('cylinder', 'S'),
+  cone: o('cone', 'S'), tore: o('torus', 'S'), anneau: o('ring', 'S'), donut: o('donut', 'XS'),
+  lampadaire: o('street lamp', 'L'), bonhomme: o('snowman', 'M'),
   champignon: o('mushroom', 'XS'), citrouille: o('pumpkin', 'S'), gateau: o('cake', 'XS'), pizza: o('pizza', 'XS'),
 };
 

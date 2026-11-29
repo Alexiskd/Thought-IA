@@ -22,6 +22,23 @@
 
 Styles disponibles : Photo, Cinéma, Anime, Aquarelle, 3D, Pixel art.
 
+## Mode 3D (façon Blender)
+
+Onglet **3D** : chaque mot terminé reconstruit la scène 3D en direct (les nouveaux objets apparaissent avec une animation).
+Tout est calculé dans le navigateur, sans dépendance ni clé (moteur WebGL maison, `src/lib/model3d/`).
+
+- **Texte -> scène** : même analyse que les calques (décor, ambiance, objets, couleurs, tailles, positions).
+  ~120 modèles low-poly construits avec les primitives de Blender (cube, UV sphere, cylindre, cône, pyramide, tore, plan) :
+  animaux, personnages, bâtiments, véhicules, nature, mobilier… Un mot inconnu donne un objet « mystère » marqué « ? ».
+  « rouge », « doré », « en métal », « géant », « petit », « qui vole » modifient couleur, matériau, taille, hauteur.
+- **Décor 3D** : forêt, lac, mer, montagnes, désert, ville, prairie, espace… + ciel, lumière et brouillard selon l'ambiance,
+  pluie, neige et étoiles en particules.
+- **Interface** : vue 3D avec grille et axes, ombrage Solide / Matériau / Filaire, Outliner (masquer un objet),
+  panneau Propriétés (position X/Y/Z en repère Blender Z-haut, rotation, échelle). Glisser = orbite, Maj ou clic droit = panoramique,
+  molette = zoom, glisser l'objet sélectionné = le déplacer.
+- **Exports** : **script Blender (.py)** qui recrée toute la scène dans Blender (collection « Thought IA », matériaux,
+  soleil, ciel, caméra : onglet Scripting > Exécuter), **.obj** (couleurs par sommet) et capture **PNG**.
+
 ## Moteur « serveur »
 
 Choisir « Moteur : serveur » pour utiliser l'API Django (mode démo SVG, ou fal.ai avec `FAL_KEY`).
